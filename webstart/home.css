@@ -1,0 +1,243 @@
+*{
+    margin:0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.header {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 12px 20px;
+}
+nav .nav{
+    list-style-type:none;
+    gap: 40px;
+}
+nav .nav li{
+    display: inline-block;
+    gap: 40px;
+    margin-right: 40px;
+    padding-top: 1px;
+}
+nav .nav li a{
+    text-decoration: none;
+    color: #000;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.5s;
+}
+.nav img{
+    width: 20px;
+    height: 20px;
+    border: 1px solid;
+    border-radius: 10px;
+    vertical-align: middle;
+    color: black;
+    position: cover;
+}
+.logo img{
+    height: 70px;
+    width: auto;
+}
+ nav .nav li a:hover::after{
+    content: '';
+    position: absolute;
+    color:red;
+    height: 2px;
+    background-color: black;
+    left: 50;
+    width: 100%
+    transform: translatex(-50%);
+}
+.nav ul li a:hover::after{
+width: 100%;
+}
+.page1 h2{
+    font-size:30px;
+    text-align:left;
+    font-weight: bold;
+    margin-top: 40px;
+    margin-left: 30px;
+}
+.page1 p{
+    color: grey;
+    text-align: left;
+    font-size: 10px; 
+    margin-left: 30px;
+
+}
+.page1 button{
+    width: 350px;
+    border-radius: 25px;
+    color: white;
+    background-color:red;
+    text-align: left;
+    font-weight: bold;
+    border: none;
+    font-size:20px;
+    padding-left: 15px;
+    margin-bottom: 50px;
+    margin-top: -50px;
+    margin-right:25px;
+    display:block;
+    float: right;
+    vertical-align: middle;
+}
+.page1 button a{
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition:0.25s;
+}
+.page1 button:hover{
+    background-color: rgb(95, 8, 8);
+}
+
+.page1 button a:hover{
+
+    color: black;
+}
+.col{
+    border: 0px  solid black;
+    width: fit-content;
+    height: 400px;margin-top: 30PX;
+    margin-left :40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    display: inline-block;
+    box-shadow: 10px 10px 30px grey;
+    transition: 0.25s;
+     
+
+
+}
+.col :hver{
+    transform: translateY(-7px);
+    cursor: pointer;
+}
+#food{
+    width:auto;
+    height:300px;
+}
+.products h2{
+font-size: 20px;
+text-align: center;
+margin-top: 60px;
+font-weight: bold;
+}
+.products .col p{
+    font-size: 10px;
+    color: grey;
+    text-align: center;
+    padding-right: 10px;
+    padding-left: 10px;
+    padding-top: 20px;
+
+}
+.products .col h3{
+    font-weight: 900;
+    font-size: 15px;
+    text-align: center;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 30px;
+
+}
+#p{
+text-align: center;
+color: red;
+font-size: 15px;
+padding-right: 10px;
+ padding-left: 10px;
+ padding-top: 20px;
+
+}
+.products .col button{
+    width: 100px;
+    border: none;
+    margin-left: 100px;
+    margin-top: 20px;
+    height: 30px;
+    padding-bottom: 25px;
+    padding-top:10px ;
+    background-color: red;
+    border-radius:20px ;
+    align-content: center;
+    transition: 0.5S;
+}
+.col button:hover{
+    background-color: rgb(176, 72, 72);
+    cursor: pointer;
+    transform: translateY(-5px);
+}
+
+.footer{
+display: flex;
+flex-wrap: wrap;
+gap: 100px;
+margin-left: 50PX;
+margin-top: 50px;
+background-color: grey;
+   
+}
+ .footer #kfc-logo{
+    margin-left: 30px;
+    margin-top: 30px;
+    border-radius:35px ;
+    width: 75px;
+    height: 75px;
+
+}
+.footer img{
+    width: 20px;
+    height: 20px;
+    border-radius: 10px;
+    vertical-align: middle;
+}
+.footer .row1 ul li{
+    list-style-type: none;
+}
+.footer .row1 ul li a{
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+.row1 ul h3{
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.footer .row1 ul li a:hover,::after,::after{
+    color: blue;
+
+
+}
+.footer .fend h2{
+    color: white;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    margin-left:300px;
+    margin-top:-50px ;
+}
+.footer p{
+    color:white;
+    text-align: center;
+    font-size: 10px;
+    margin-left: 180px;
+
+
+}
+.footer  #Youtube{
+    background-color: red;
+}
+hr{
+    padding-top: 20px;
+}
