@@ -1,0 +1,157 @@
+/* ============ HEADER ============ */
+.header {
+  background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+  padding: 12px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+.headerContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo img {
+  height: 70px;
+  width: auto;
+  border-radius: 50%;
+  transition: var(--transition);
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+.navbar .navMenu {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.navbar .navMenu a {
+  text-decoration: none;
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  transition: var(--transition);
+  position: relative;
+}
+
+.navbar .navMenu a:hover,
+.navbar .navMenu a.active {
+  color: var(--light-red);
+}
+
+.navbar .navMenu a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 50%;
+  background-color: var(--light-red);
+  transition: var(--transition);
+  transform: translateX(-50%);
+}
+
+.navbar .navMenu a:hover::after,
+.navbar .navMenu a.active::after {
+  width: 100%;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.cartIcon {
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cartIcon:hover {
+  transform: scale(1.1);
+}
+
+.cartIcon img {
+  filter: brightness(0) invert(1);
+}
+
+.cartCount {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--light-red);
+  color: var(--white);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.loginBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: var(--white);
+  color: var(--primary-red);
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.loginBtn:hover {
+  background-color: var(--light-red);
+  color: var(--white);
+}
+
+.loginBtn img {
+  width: 20px;
+  height: 20px;
+}
+
+/* ============ RESPONSIVE DESIGN ============ */
+@media (max-width: 768px) {
+  .headerContainer {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .navbar .navMenu {
+    gap: 20px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .headerContainer {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .navbar .navMenu {
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+  }
+
+  .cartIcon,
+  .loginBtn {
+    font-size: 12px;
+  }
+}
