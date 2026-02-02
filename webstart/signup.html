@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - KFC</title>
+    <link rel="stylesheet" type="text/css" href="auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Back to home -->
+        <a href="index.html" class="back-link">← Back to Home</a>
+        
+        <div class="auth-card">
+            <div class="auth-logo">
+                <img src="./images/download (3).png" alt="KFC Logo">
+            </div>
+            
+            <h1>Join KFC!</h1>
+            <p class="auth-subtitle">Create your account and start ordering</p>
+            
+            <form class="auth-form" id="signupForm">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" name="fullname" required placeholder="John Doe">
+                    <span class="form-error" id="fullnameError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="your@email.com">
+                    <span class="form-error" id="emailError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+233 XX XXX XXXX">
+                    <span class="form-error" id="phoneError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="••••••••">
+                    <span class="form-error" id="passwordError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required placeholder="••••••••">
+                    <span class="form-error" id="confirmError"></span>
+                </div>
+                
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the <a href="#" class="auth-link">Terms & Conditions</a></label>
+                </div>
+                
+                <button type="submit" class="auth-btn">SIGN UP</button>
+            </form>
+            
+            <div class="auth-divider">OR</div>
+            
+            <div class="social-auth">
+                <button class="social-btn google-btn">
+                    <img src="./images/download (3).png" alt="Google" width="20" height="20">
+                    Google
+                </button>
+                <button class="social-btn facebook-btn">
+                    <img src="./images/user-solid-full.svg" alt="Facebook" width="20" height="20">
+                    Facebook
+                </button>
+            </div>
+            
+            <div class="auth-footer">
+                <p>Already have an account? <a href="login.html" class="auth-link">Login here</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const signupForm = document.getElementById('signupForm');
+        
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const terms = document.getElementById('terms').checked;
+            
+            let isValid = true;
+            
+            // Validation
+            if (fullname.trim().length < 3) {
+                document.getElementById('fullnameError').textContent = 'Full name must be at least 3 characters';
+                isValid = false;
+            } else {
+                document.getElementById('fullnameError').textContent = '';
+            }
+            
+            if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email';
+                isValid = false;
+            } else {
+                document.getElementById('emailError').textContent = '';
+            }
+            
+            if (phone.trim().length < 10) {
+                document.getElementById('phoneError').textContent = 'Please enter a valid phone number';
+                isValid = false;
+            } else {
+                document.getElementById('phoneError').textContent = '';
+            }
+            
+            if (password.length < 6) {
+                document.getElementById('passwordError').textContent = 'Password must be at least 6 characters';
+                isValid = false;
+            } else {
+                document.getElementById('passwordError').textContent = '';
+            }
+            
+            if (password !== confirmPassword) {
+                document.getElementById('confirmError').textContent = 'Passwords do not match';
+                isValid = false;
+            } else {
+                document.getElementById('confirmError').textContent = '';
+            }
+            
+            if (!terms) {
+                alert('Please accept the terms and conditions');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Simulate signup
+                localStorage.setItem('kfc-user', JSON.stringify({
+                    fullname: fullname,
+                    email: email,
+                    phone: phone,
+                    signupTime: new Date().toISOString()
+                }));
+                
+                alert('Account created successfully! Redirecting...');
+                window.location.href = 'login.html';
+            }
+        });
+        
+        // Social auth buttons
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('Social signup feature coming soon!');
+            });
+        });
+    </script>
+</body>
+</html>
